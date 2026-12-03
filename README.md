@@ -1,5 +1,7 @@
 # EX-NO-10-Diffie-Hellman-Key-Exchange-Algorithm
-
+## Name:  HARISHBALA. J
+## Reg no: 212224223002
+## Date: 03.12.2026
 ## AIM:
 To Implement Diffie Hellman Key Exchange Algorithm 
 
@@ -19,11 +21,56 @@ To Implement Diffie Hellman Key Exchange Algorithm
 5. Security: The difficulty of computing discrete logarithms ensures that the shared key remains secure even if public values are intercepted.
 
 ## Program:
+```c
+#include <stdio.h>
 
+long long int mod_exp(long long int base, long long int exp, long long int mod) {
+    long long int result = 1;
+    base = base % mod;
+    while (exp > 0) {
+        if (exp % 2 == 1)
+            result = (result * base) % mod;
+        exp = exp >> 1;
+        base = (base * base) % mod;
+    }
+    return result;
+}
+
+int main() {
+    long long int p, g, a, b, A, B, secretA, secretB;
+
+    printf("Enter a large prime number (p): ");
+    scanf("%lld", &p);
+
+    printf("Enter a primitive root modulo p (g): ");
+    scanf("%lld", &g);
+
+    printf("Enter private key for Party A: ");
+    scanf("%lld", &a);
+
+    printf("Enter private key for Party B: ");
+    scanf("%lld", &b);
+
+    A = mod_exp(g, a, p);
+    B = mod_exp(g, b, p);
+
+    printf("Public Key of Party A: %lld\n", A);
+    printf("Public Key of Party B: %lld\n", B);
+
+    secretA = mod_exp(B, a, p);
+    secretB = mod_exp(A, b, p);
+
+    printf("Shared Secret Key computed by Party A: %lld\n", secretA);
+    printf("Shared Secret Key computed by Party B: %lld\n", secretB);
+
+    return 0;
+}
+```
 
 
 ## Output:
 
+<img width="992" height="635" alt="image" src="https://github.com/user-attachments/assets/97ffc7a0-a9c3-4640-864f-da63f5dfc743" />
 
 
 ## Result:
